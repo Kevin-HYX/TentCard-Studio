@@ -20,7 +20,7 @@
 
 https://github.com/user-attachments/assets/197488c5-ee65-4f5b-9d64-dbd960871935
 
-> Watch inline above, or download the full **1080p 60fps** original MP4 from [Release v1.0.0](https://github.com/Kevin-HYX/TentCard-Generator/releases/tag/v1.0.0).
+> Watch inline above, or download the full **1080p 60fps** original MP4 from [Release v1.0.0](https://github.com/Kevin-HYX/TentCard-Studio/releases/tag/v1.0.0).
 
 ---
 

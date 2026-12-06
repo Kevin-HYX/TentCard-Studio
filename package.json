@@ -1,7 +1,28 @@
 {
-  "name": "namecard-studio",
+  "name": "tentcard-studio",
   "version": "2.0.0",
   "private": true,
+  "description": "TentCard Studio (台卡工坊) — Local-first bilingual web studio for double-sided table tent cards with auto-layout, live 3D preview, and print-ready vector PDF export.",
+  "homepage": "https://tentcard.kevinspace.org.cn",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Kevin-HYX/TentCard-Studio.git"
+  },
+  "author": {
+    "name": "Kevin HY",
+    "url": "https://github.com/Kevin-HYX"
+  },
+  "keywords": [
+    "tent-card",
+    "table-tent",
+    "name-card",
+    "typesetting",
+    "pdf",
+    "3d-preview",
+    "local-first",
+    "bilingual",
+    "nextjs"
+  ],
   "scripts": {
     "dev": "next dev --hostname 0.0.0.0",
     "build": "next build && node scripts/prepare-standalone.mjs",

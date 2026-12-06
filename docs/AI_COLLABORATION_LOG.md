@@ -53,7 +53,7 @@
   - Vercel CLI authentication had expired locally, and an existing CNAME on `namecard.kevinspace.org.cn` needed ownership verification before touching DNS.
 - **Changes Made / 改动内容**
   - Built `AboutDialog` with dual entry points (Welcome top-right and Studio top bar) displaying the brand intro, author profile link, and verbatim 6-line bilingual competition attribution.
-  - Preserved local history in a local-only backup branch, sanitized `docs/MIGRATION.md`, applied a strict `.gitignore`, verified 109/109 tests and production build in an isolated clean clone, and pushed a clean orphan initial commit with a GitHub noreply email to `Kevin-HYX/TentCard-Generator`.
+  - Preserved local history in a local-only backup branch, sanitized `docs/MIGRATION.md`, applied a strict `.gitignore`, verified 109/109 tests and production build in an isolated clean clone, and pushed a clean orphan initial commit with a GitHub noreply email to `Kevin-HYX/TentCard-Studio`.
   - Verified domain ownership, deployed to Vercel (`READY`, auto-deploy connected to `main`), configured Aliyun DNS, and verified TLS 1.3 HTTPS responses on both `tentcard.kevinspace.org.cn` and `namecard.kevinspace.org.cn`.
 - **Human Decisions / 人工决策**
   - Chose a clean orphan public history (rather than exposing raw legacy blobs or personal email metadata) while keeping full transparency about the project's pre-existing Coze/prototype roots in `README.md` and `docs/MIGRATION.md`.
