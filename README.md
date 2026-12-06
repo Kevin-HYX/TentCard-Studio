@@ -16,6 +16,12 @@
 > **Tent cards, made simple.**  
 > Drop in a spreadsheet and every double-sided card arranges itself automatically — fast enough to stay smooth even across thousands of cards. Fine-tune any detail live, preview in 3D, and export print-ready PDFs in one click.
 
+## 58-Second Demo Video
+
+[![Watch the 58-second TentCard Studio Demo Video](docs/demo-cover.png)](https://github.com/Kevin-HYX/TentCard-Generator/releases/download/v1.0.0/TentCard-Studio-Promo-Final.mp4)
+
+> Click the cover above to watch/download the full **1080p 60fps** demo video (with English voiceover and bilingual subtitles) from [Release v1.0.0](https://github.com/Kevin-HYX/TentCard-Generator/releases/tag/v1.0.0).
+
 ---
 
 ## Why I Built This

@@ -16,6 +16,12 @@
 > **让台卡制作，一劳永逸地变得简单。**  
 > 拖入表格，整批双面台卡瞬间自动排布——性能超强，数千张台卡也不会卡顿；不满意可逐张微调并实时预览，切到 3D 一眼看清立体效果，做完一键导出自带裁切与折叠标记的打印 PDF。
 
+## 58 秒产品演示视频
+
+[![观看 58 秒台卡工坊产品演示视频](docs/demo-cover.png)](https://github.com/Kevin-HYX/TentCard-Generator/releases/download/v1.0.0/TentCard-Studio-Promo-Final.mp4)
+
+> 点击上方封面图查看/下载 **1080p 60fps** 完整演示视频（英文配音 + 中英双语字幕），托管于 [Release v1.0.0](https://github.com/Kevin-HYX/TentCard-Generator/releases/tag/v1.0.0)。
+
 ---
 
 ## 为什么做「台卡工坊」
