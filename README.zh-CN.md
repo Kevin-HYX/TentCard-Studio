@@ -18,9 +18,9 @@
 
 ## 58 秒产品演示视频
 
-[![观看 58 秒台卡工坊产品演示视频](docs/demo-cover.png)](https://github.com/Kevin-HYX/TentCard-Generator/releases/download/v1.0.0/TentCard-Studio-Promo-Final.mp4)
+https://github.com/user-attachments/assets/118be6c4-8ed5-417f-a6b1-92a6a6802517
 
-> 点击上方封面图查看/下载 **1080p 60fps** 完整演示视频（英文配音 + 中英双语字幕），托管于 [Release v1.0.0](https://github.com/Kevin-HYX/TentCard-Generator/releases/tag/v1.0.0)。
+> 可在上方直接播放，或前往 [Release v1.0.0](https://github.com/Kevin-HYX/TentCard-Generator/releases/tag/v1.0.0) 下载 **1080p 60fps** 无损原片。
 
 ---
 

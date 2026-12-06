@@ -18,9 +18,9 @@
 
 ## 58-Second Demo Video
 
-[![Watch the 58-second TentCard Studio Demo Video](docs/demo-cover.png)](https://github.com/Kevin-HYX/TentCard-Generator/releases/download/v1.0.0/TentCard-Studio-Promo-Final.mp4)
+https://github.com/user-attachments/assets/118be6c4-8ed5-417f-a6b1-92a6a6802517
 
-> Click the cover above to watch/download the full **1080p 60fps** demo video (with English voiceover and bilingual subtitles) from [Release v1.0.0](https://github.com/Kevin-HYX/TentCard-Generator/releases/tag/v1.0.0).
+> Watch inline above, or download the full **1080p 60fps** original MP4 from [Release v1.0.0](https://github.com/Kevin-HYX/TentCard-Generator/releases/tag/v1.0.0).
 
 ---
 
