@@ -18,7 +18,7 @@
 
 ## 58 秒产品演示视频
 
-https://github.com/user-attachments/assets/118be6c4-8ed5-417f-a6b1-92a6a6802517
+https://github.com/user-attachments/assets/197488c5-ee65-4f5b-9d64-dbd960871935
 
 > 可在上方直接播放，或前往 [Release v1.0.0](https://github.com/Kevin-HYX/TentCard-Generator/releases/tag/v1.0.0) 下载 **1080p 60fps** 无损原片。
 
