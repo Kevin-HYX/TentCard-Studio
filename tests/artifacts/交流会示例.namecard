@@ -1,0 +1,92 @@
+{
+  "Version": 1,
+  "Name": "\u4EA4\u6D41\u4F1A\u793A\u4F8B",
+  "Spec": {
+    "Name": "\u6807\u51C6\u53CC\u9762\u53F0\u5361",
+    "WidthMm": 150,
+    "HeightMm": 100,
+    "MarginMm": 8,
+    "HorizontalMarginMm": 8,
+    "VerticalMarginMm": 8,
+    "ChineseFont": "Microsoft YaHei",
+    "EnglishFont": "Arial",
+    "MaxFontPt": 72,
+    "ChineseLetterSpacingPt": 0,
+    "EnglishLetterSpacingPt": 0,
+    "ChineseLineHeight": 1.2,
+    "EnglishLineHeight": 1.2,
+    "CustomCenterPercent": 50,
+    "BilingualGapMm": 4,
+    "VerticalAlignment": 0
+  },
+  "Print": {
+    "Paper": "A4",
+    "Landscape": false,
+    "MarginMm": 10,
+    "GapMm": 6,
+    "CropMarks": true,
+    "FoldLine": true
+  },
+  "Cards": [
+    {
+      "Id": "b2f9ef66-eefe-4822-924e-79401b022443",
+      "Name": "\u4E91\u5DDD\u79D1\u6280",
+      "English": "YUNCHUAN",
+      "Overrides": null,
+      "VerticalAlignmentOverride": null,
+      "CustomCenterPercent": 50,
+      "ChineseFontOverride": null,
+      "EnglishFontOverride": null
+    },
+    {
+      "Id": "62bb23d5-9668-4da3-99d8-1c1ec6b66092",
+      "Name": "\u661F\u6865\u8BBE\u8BA1",
+      "English": "STARBRIDGE",
+      "Overrides": null,
+      "VerticalAlignmentOverride": null,
+      "CustomCenterPercent": 50,
+      "ChineseFontOverride": null,
+      "EnglishFontOverride": null
+    },
+    {
+      "Id": "6b57edd8-d461-4b59-8189-5a0c7c92c811",
+      "Name": "\u8FDC\u5C71\u6587\u5316",
+      "English": "",
+      "Overrides": null,
+      "VerticalAlignmentOverride": null,
+      "CustomCenterPercent": 50,
+      "ChineseFontOverride": null,
+      "EnglishFontOverride": null
+    },
+    {
+      "Id": "66ccdfda-d7c4-46ac-b617-b3ed83ad84eb",
+      "Name": "\u9752\u79BE\u7814\u7A76\u9662",
+      "English": "",
+      "Overrides": null,
+      "VerticalAlignmentOverride": null,
+      "CustomCenterPercent": 50,
+      "ChineseFontOverride": null,
+      "EnglishFontOverride": null
+    },
+    {
+      "Id": "e75b209d-d93d-415c-872c-e45f14ee15f3",
+      "Name": "\u6D77\u5C9A\u521B\u65B0\u4E2D\u5FC3",
+      "English": "",
+      "Overrides": null,
+      "VerticalAlignmentOverride": null,
+      "CustomCenterPercent": 50,
+      "ChineseFontOverride": null,
+      "EnglishFontOverride": null
+    },
+    {
+      "Id": "7a34ccd9-22bb-456a-92eb-6e4c4e07a291",
+      "Name": "\u677E\u77F3\u5DE5\u4F5C\u5BA4",
+      "English": "",
+      "Overrides": null,
+      "VerticalAlignmentOverride": null,
+      "CustomCenterPercent": 50,
+      "ChineseFontOverride": null,
+      "EnglishFontOverride": null
+    }
+  ]
+}

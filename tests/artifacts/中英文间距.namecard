@@ -1,0 +1,42 @@
+{
+  "Version": 1,
+  "Name": "\u672A\u547D\u540D\u9879\u76EE",
+  "Spec": {
+    "Name": "\u6807\u51C6\u53CC\u9762\u53F0\u5361",
+    "WidthMm": 100,
+    "HeightMm": 45,
+    "MarginMm": 5,
+    "HorizontalMarginMm": 5,
+    "VerticalMarginMm": 5,
+    "ChineseFont": "Microsoft YaHei",
+    "EnglishFont": "Arial",
+    "MaxFontPt": 72,
+    "ChineseLetterSpacingPt": 0,
+    "EnglishLetterSpacingPt": 0,
+    "ChineseLineHeight": 1.2,
+    "EnglishLineHeight": 1.2,
+    "CustomCenterPercent": 50,
+    "BilingualGapMm": 16,
+    "VerticalAlignment": 0
+  },
+  "Print": {
+    "Paper": "A4",
+    "Landscape": false,
+    "MarginMm": 10,
+    "GapMm": 6,
+    "CropMarks": true,
+    "FoldLine": true
+  },
+  "Cards": [
+    {
+      "Id": "f50218da-b82e-4c60-91ca-0a37e348c1e0",
+      "Name": "\u53F0\u5361",
+      "English": "CARD",
+      "Overrides": null,
+      "VerticalAlignmentOverride": null,
+      "CustomCenterPercent": 50,
+      "ChineseFontOverride": null,
+      "EnglishFontOverride": null
+    }
+  ]
+}

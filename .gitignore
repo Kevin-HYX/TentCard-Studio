@@ -1,0 +1,46 @@
+# 依赖、构建和测试工具产物
+node_modules/
+.next/
+.vercel/
+.turbo/
+coverage/
+playwright-report/
+test-results/
+/out/
+/dist/
+*.tsbuildinfo
+*.log
+
+# 本机环境和凭据
+.env*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# 本地导出、名单与临时文件
+/outputs/
+/tmp/
+/2026 AI 氛围编程大赛征稿启事.html
+
+# 测试产物默认忽略，仅保留现有回归与人工验收输入
+/tests/artifacts/*
+!/tests/artifacts/交流会示例.namecard
+!/tests/artifacts/示例名单.xlsx
+!/tests/artifacts/中英文间距.namecard
+!/tests/artifacts/名单.csv
+
+# 内部验收证据与协作约定
+/docs/ui-test-standard/evidence/
+/AGENTS.md
+
+# 编辑器、操作系统与 Office 临时文件
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+~$*
+.DS_Store
+Thumbs.db
+Desktop.ini
