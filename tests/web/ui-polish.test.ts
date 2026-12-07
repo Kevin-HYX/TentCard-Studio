@@ -1,12 +1,25 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import type { KeyboardEvent } from "react";
+import { createElement, type KeyboardEvent } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { Toast } from "../../src/components/common/Toast";
 import { COPY, getCopy, setLocale } from "../../src/config/copy";
 import { submitNameOnEnter } from "../../src/components/common/Controls";
 import { syncRowHeights } from "../../src/components/dialogs/RosterDialog";
 import { specSamples, specSampleText } from "../../src/components/dialogs/SpecDialog";
 import { importBlocker, matchImportHeaders } from "../../src/lib/io/import";
 import { newCard } from "../../src/lib/domain/model";
+
+test("Toast 的服务端和首次水合快照均为空，即使已有 document 也不创建 Portal", t => {
+  const toast = createElement(Toast, { message: { message: "Saved", error: false }, progress: "", dismiss() {} });
+  assert.equal(renderToStaticMarkup(toast), "");
+  // React also uses the server snapshot during the initial hydration render.
+  Object.defineProperty(globalThis, "document", {
+    configurable: true, value: { get body() { assert.fail("Portal accessed before hydration"); } },
+  });
+  t.after(() => { Reflect.deleteProperty(globalThis, "document"); });
+  assert.equal(renderToStaticMarkup(toast), "");
+});
 
 test("三处命名均仅响应一次普通 Enter，保留组合输入与带修饰键的行为", () => {
   let count = 0, prevented = 0;

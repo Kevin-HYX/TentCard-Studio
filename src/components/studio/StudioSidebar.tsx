@@ -69,7 +69,7 @@ export function StudioSidebar({
     <aside className="sidebar">
       <div className="section-title">
         <strong>{COPY.studio.roster}</strong>
-        <Button icon="import" onClick={() => show("import")}>{COPY.studio.importRoster}</Button>
+        <Button data-tour="import" icon="import" onClick={() => show("import")}>{COPY.studio.importRoster}</Button>
       </div>
       <div className="sidebar-search">
         <div className="sidebar-search-field">
@@ -148,7 +148,7 @@ export function StudioSidebar({
       </div>
       <div className="sidebar-footer">
         <Button icon="plus" onClick={add}>{COPY.studio.add}</Button>
-        <Button icon="edit" onClick={() => show("roster")}>{COPY.studio.editRoster}</Button>
+        <Button data-tour="roster" icon="edit" onClick={() => show("roster")}>{COPY.studio.editRoster}</Button>
       </div>
     </aside>
   );
@@ -175,8 +175,8 @@ export function StudioViewControls({ project, workspace, face, layouts, changeWo
         className="studio-segments view-segments"
         aria-label={COPY.studio.workMode}
       >
-        <ToggleGroupItem value="edit">{COPY.studio.singleEdit}</ToggleGroupItem>
-        <ToggleGroupItem value="grid">{COPY.studio.gridPreview}</ToggleGroupItem>
+        <ToggleGroupItem data-tour="edit" value="edit">{COPY.studio.singleEdit}</ToggleGroupItem>
+        <ToggleGroupItem data-tour="grid" value="grid">{COPY.studio.gridPreview}</ToggleGroupItem>
       </ToggleGroup>
       <MotionCollapse horizontal open={workspace.Grid} className="grid-tools-motion">
         <div className="grid-tools">
@@ -215,7 +215,7 @@ export function StudioViewControls({ project, workspace, face, layouts, changeWo
       >
         <ToggleGroupItem value="0">{COPY.preview.frontOnly}</ToggleGroupItem>
         <ToggleGroupItem value="1">{COPY.preview.unfolded}</ToggleGroupItem>
-        {!workspace.Grid && <ToggleGroupItem value="2">{COPY.studio.tent}</ToggleGroupItem>}
+        {!workspace.Grid && <ToggleGroupItem data-tour="tent" value="2">{COPY.studio.tent}</ToggleGroupItem>}
       </ToggleGroup>
     </div>
   );

@@ -5,10 +5,16 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Eye, EyeOff, Plus, Save, Copy, Trash2 } from "lucide-react";
 import { MAX_SPEC_FONT_PT, Alignment, CardRecord, CardSpec, getAlignmentLabels, defaultSpec, validateSpec } from "@/lib/domain/model";
 import { Measure } from "@/lib/layout/layout";
+import { specOverrideImpact, type OverrideDimension } from "@/lib/domain/spec-apply";
 import { nextPresetName, sameSpec } from "@/lib/domain/spec-presets";
-import { submitNameOnEnter, Button, FontField, Input, Modal, NumberField, SelectField } from "@/components/common/Controls";
+import { submitNameOnEnter, Button, Checkbox, FontField, Input, Modal, NumberField, SelectField } from "@/components/common/Controls";
 import { MotionCollapse, MotionContent, MotionPresence } from "@/components/common/Motion";
 import { SpecPreview, type SpecGuide } from "@/components/preview/SpecPreview";
+
+type ApplyPrompt = { spec: CardSpec } & (
+  | { kind: "preset"; presetName: string }
+  | { kind: "overrides"; presetName?: string; impact: ReturnType<typeof specOverrideImpact> }
+);
 
 type Destination = { spec: CardSpec; selected: string; isNew?: boolean } | "close";
 
@@ -26,12 +32,12 @@ export function specSampleText(sample: { Name: SpecSample; English: SpecSample }
   };
 }
 
-export function SpecDialog({ initial, presets, sample, measure, persistenceError, externalError, savePreset, deletePreset, apply, close }: {
-  initial: CardSpec; presets: CardSpec[]; sample?: CardRecord; measure: Measure | null;
+export function SpecDialog({ initial, cards, presets, sample, measure, persistenceError, externalError, savePreset, deletePreset, apply, close }: {
+  initial: CardSpec; cards: CardRecord[]; presets: CardSpec[]; sample?: CardRecord; measure: Measure | null;
   persistenceError: string; externalError: string;
   savePreset: (spec: CardSpec, originalName?: string) => void;
   deletePreset: (name: string) => void;
-  apply: (spec: CardSpec) => void; close: () => void;
+  apply: (spec: CardSpec, clear?: OverrideDimension[]) => void; close: () => void;
 }) {
   const alignmentLabels = getAlignmentLabels();
   const [spec, setSpec] = useState(() => structuredClone(initial));
@@ -43,7 +49,8 @@ export function SpecDialog({ initial, presets, sample, measure, persistenceError
   const previewText = specSampleText(sampleText);
   const [deleteName, setDeleteName] = useState<string | null>(null);
   const [error, setError] = useState("");
-  const [applyPrompt, setApplyPrompt] = useState<{ spec: CardSpec; originalName: string } | null>(null);
+  const [applyPrompt, setApplyPrompt] = useState<ApplyPrompt | null>(null);
+  const [syncPreset, setSyncPreset] = useState(false);
   const [confirmationSession, setConfirmationSession] = useState(0);
   const [applyError, setApplyError] = useState("");
   const [copyName, setCopyName] = useState<string | null>(null);
@@ -94,18 +101,25 @@ export function SpecDialog({ initial, presets, sample, measure, persistenceError
     try {
       const next = { ...spec, Name: spec.Name.trim() || (!preset ? initial.Name : "") };
       validateSpec(next);
-      if (preset && !sameSpec(next, baseline) && !sameSpec(next, preset)) {
-        setApplyError("");
-        setConfirmationSession(id => id + 1);
-        setApplyPrompt({ spec: structuredClone(next), originalName: preset.Name });
-      } else apply(next);
+      const impact = specOverrideImpact(cards, initial, next);
+      const presetToUpdate = preset && !sameSpec(next, baseline) && !sameSpec(next, preset) ? preset : undefined;
+      if (impact.affectedCount) {
+        setSyncPreset(false);
+        setApplyPrompt({ kind: "overrides", spec: next, impact, presetName: presetToUpdate?.Name });
+      } else if (presetToUpdate) {
+        setApplyPrompt({ kind: "preset", spec: next, presetName: presetToUpdate.Name });
+      } else {
+        apply(next);
+        return;
+      }
+      setApplyError("");
+      setConfirmationSession(id => id + 1);
     } catch (e) { setError(userMessage(e)); }
   };
-  const confirmApply = (updatePreset: boolean) => {
-    if (!applyPrompt) return;
+  const confirmApply = (next: CardSpec, presetName?: string, clear?: OverrideDimension[]) => {
     try {
-      if (updatePreset) savePreset(applyPrompt.spec, applyPrompt.originalName);
-      apply(applyPrompt.spec);
+      if (presetName !== undefined) savePreset(next, presetName);
+      apply(next, clear);
     } catch (e) { setApplyError(userMessage(e)); }
   };
   const remove = () => {
@@ -120,7 +134,7 @@ export function SpecDialog({ initial, presets, sample, measure, persistenceError
   );
 
   return (
-    <Modal title={COPY.spec.title} width={expanded ? 1160 : 660} className={`spec-dialog${expanded ? " is-expanded" : ""}`} busy={applyPrompt !== null} close={() => request("close")}
+    <Modal title={COPY.spec.dialogTitle} width={expanded ? 1160 : 660} className={`spec-dialog${expanded ? " is-expanded" : ""}`} busy={applyPrompt !== null} close={() => request("close")}
       headerActions={<Button variant="ghost" aria-expanded={expanded} aria-controls="spec-preview-panel" onClick={() => setExpanded(v => !v)}>
         {expanded ? <EyeOff size={16} /> : <Eye size={16} />}{expanded ? COPY.spec.collapsePreview : COPY.spec.preview}
       </Button>}
@@ -144,6 +158,7 @@ export function SpecDialog({ initial, presets, sample, measure, persistenceError
           </MotionCollapse>
           <MotionContent motionKey={selected}>
           <fieldset disabled={pending !== null} className="spec-edit-fields" inert={pending !== null}>
+            <p className="spec-scope-note">{COPY.spec.scopeNote}</p>
             <section className="spec-preset-section" aria-label={COPY.spec.managePresets}>
               <div className="spec-section-heading"><h3>{isNewDraft ? COPY.spec.newPreset : presets.length ? COPY.spec.presets : COPY.spec.currentSpec}</h3>
               </div>
@@ -219,14 +234,26 @@ export function SpecDialog({ initial, presets, sample, measure, persistenceError
         </MotionCollapse>
       </div>
       <MotionPresence>
-      {applyPrompt && <Modal key={confirmationSession} title={COPY.spec.updatePrompt} width={500} className="spec-apply-confirm" close={() => setApplyPrompt(null)}
+      {applyPrompt && <Modal key={confirmationSession} title={applyPrompt.kind === "preset" ? COPY.spec.updatePrompt : COPY.spec.overridesTitle} width={540} className="spec-apply-confirm" close={() => setApplyPrompt(null)}
         footer={<div>
           <Button onClick={() => setApplyPrompt(null)}>{COPY.spec.backToEdit}</Button>
-          <Button onClick={() => confirmApply(false)}>{COPY.spec.applyOnly}</Button>
-          <Button primary onClick={() => confirmApply(true)}>{COPY.spec.updateAndApply}</Button>
+          {applyPrompt.kind === "preset" ? <>
+            <Button onClick={() => confirmApply(applyPrompt.spec)}>{COPY.spec.applyOnly}</Button>
+            <Button primary onClick={() => confirmApply(applyPrompt.spec, applyPrompt.presetName)}>{COPY.spec.updateAndApply}</Button>
+          </> : <>
+            <Button onClick={() => confirmApply(applyPrompt.spec, syncPreset ? applyPrompt.presetName : undefined, applyPrompt.impact.dimensions)}>{COPY.spec.clearAndApply}</Button>
+            <Button primary onClick={() => confirmApply(applyPrompt.spec, syncPreset ? applyPrompt.presetName : undefined)}>{COPY.spec.keepAndApply}</Button>
+          </>}
         </div>}
       >
-        <p>{COPY.spec.updatePromptHint(applyPrompt.originalName)}</p>
+        {applyPrompt.kind === "preset" ? <p>{COPY.spec.updatePromptHint(applyPrompt.presetName)}</p> : <>
+          <p>{COPY.spec.overrideImpact(applyPrompt.impact.dimensions.map(key => COPY.spec.overrideDimensions[key]).join(COPY.app.listSeparator), applyPrompt.impact.affectedCount)}</p>
+          {applyPrompt.impact.dimensions.includes("typography") && <p>{COPY.spec.resetTypography}</p>}
+          {applyPrompt.presetName !== undefined && <label className="spec-sync-preset">
+            <Checkbox checked={syncPreset} onCheckedChange={value => setSyncPreset(value === true)} />
+            {COPY.spec.alsoUpdate(applyPrompt.presetName)}
+          </label>}
+        </>}
         <MotionCollapse open={!!applyError}>{applyError && <p className="warning" role="alert">{applyError}</p>}</MotionCollapse>
       </Modal>}
       </MotionPresence>

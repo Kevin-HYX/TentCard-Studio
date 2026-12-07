@@ -14,6 +14,134 @@ export const COMPETITION_ATTRIBUTION = {
 } as const;
 
 const zh = {
+  guide: {
+    "title": "使用指南",
+    "sample": "使用示例项目",
+    "sampleName": "示例交流会",
+    "contents": "目录",
+    "previous": "上一章",
+    "next": "下一章",
+    "replay": "重新播放引导",
+    "zoom": "放大图片",
+    "skip": "跳过",
+    "later": "暂先结束",
+    "demo": "自动演示",
+    "stop": "停止",
+    "large": "会议大立牌",
+    "tryBreak": "试试换行",
+    "actual": "实际大小（100%）",
+    "fit": "适应纸张（错误缩放）",
+    "shrink": "缩放后尺寸缩小 6%，虚线为实际尺寸",
+    "auto": "自动排版",
+    "language": "指南语言",
+    "follow": "边看边用",
+    "expand": "返回大窗",
+    "done": "完成",
+    "projectHint": "搜索、切换和管理本机项目。",
+    "rosterActions": ["从 Excel 或 CSV 导入名单。", "在名单末尾新增一张台卡。", "在表格内批量编辑台卡。"],
+    "names": [
+      "林知远",
+      "国际交流与合作办公室",
+      "陈思语\n特邀主讲嘉宾",
+      "云川人工智能研究院",
+      "张明轩",
+      "香港中文大学（深圳）"
+    ],
+    "entryHints": [
+      "切换工作台界面语言。",
+      "查看作者信息或打开使用指南。",
+      "统一调整折后尺寸、边距、全局字体与预设。",
+      "备份台卡、项目规格与微调设置。",
+      "设置纸张与裁切线，按实际尺寸打印。"
+    ],
+    "rowHints": [
+      "此台卡跟随项目规格。",
+      "此台卡使用了单独的微调设置。",
+      "导出前请检查主要名称。"
+    ]
+  },
+  tour: {
+    "1a": {
+      "title": "尺寸与全局样式",
+      "body": "点击「尺寸与全局样式」，查看台卡尺寸、边距与批量字体设置。",
+      "action": "帮我打开"
+    },
+    "1b": {
+      "title": "尺寸、边距与预设",
+      "body": "在此设定折后宽高与独立四边距，可点击底部「保存为预设」供下次新建项目复用。",
+      "action": "下一步"
+    },
+    "1c": {
+      "title": "批量字体与字号上限",
+      "body": "修改默认字体与字号上限，点击「应用到项目」即可批量生效；长名称会自动换行缩字。",
+      "action": "返回工作台"
+    },
+    "2a": {
+      "title": "名单录入与导入",
+      "body": "点顶部「导入名单」拖入 Excel / CSV，或点击底部「批量编辑」在表格内直接修改。",
+      "action": "打开批量编辑"
+    },
+    "2b": {
+      "title": "表格编辑与手动换行",
+      "body": "在单元格内按 `Enter` 可手动换行，最高支持 5,000 张台卡，正反双面自动排好。",
+      "action": "返回工作台"
+    },
+    "2c": {
+      "title": "继续体验预览与微调",
+      "body": "载入 6 张示例台卡即可继续体验网格、3D 预览与导出，或稍后添加台卡时自动继续。",
+      "action": "载入示例台卡继续"
+    },
+    "3a": {
+      "title": "全部预览",
+      "body": "点击「全部预览」，在一屏内批量巡检全部台卡。",
+      "action": "帮我切换"
+    },
+    "3b": {
+      "title": "筛查并回到单张编辑",
+      "body": "顶部可筛选「异常」或「已微调」台卡；双击任意台卡或点击「单张编辑」返回单张视图。",
+      "action": "进入单张编辑"
+    },
+    "3c": {
+      "title": "切换到 3D 立体",
+      "body": "在单张编辑下点击「3D 立体」，直接查看台卡折起摆上桌的立体效果。",
+      "action": "帮我切换"
+    },
+    "3d": {
+      "title": "3D 立体预览",
+      "body": "拖动旋转、滚轮缩放，调节底部「展开角度」并开启「角度与尺寸」查看实际立牌观感。",
+      "action": "下一步"
+    },
+    "4a": {
+      "title": "单卡微调与手动换行",
+      "body": "在此微调单张台卡，输入框按 `Enter` 手动换行；修改过可随时点右上角「恢复自动排版」。",
+      "action": "下一步"
+    },
+    "5a": {
+      "title": "导出矢量 PDF",
+      "body": "点击「导出 PDF」，查看纸张拼版、裁切标记与对折虚线设置。",
+      "action": "帮我打开"
+    },
+    "5b": {
+      "title": "拼版与实际大小打印",
+      "body": "可设一页多张、裁切标记与对折虚线，悬停纸面可放大检查；打印务必选择「实际大小（100%）」。",
+      "action": "返回工作台"
+    },
+    "6a": {
+      "title": "项目管理与本地备份",
+      "body": "点击顶栏项目名称，打开项目列表查看多项目管理功能。",
+      "action": "帮我打开"
+    },
+    "6b": {
+      "title": "多项目与 `.namecard` 备份",
+      "body": "可在此搜索、切换、新建、重命名或删除多项目；按 `Ctrl + S` 或点「导出项目文件」保存 `.namecard` 本地备份，换设备随时导入还原。",
+      "action": "下一步"
+    },
+    "final": {
+      "title": "随时查阅使用指南",
+      "body": "点击顶栏「关于」图标，在弹窗左下角可随时打开完整「使用指南」（支持边看边用）或重播本引导。",
+      "action": "开始使用"
+    }
+  },
   about: {
     button: "关于",
     title: "关于台卡工坊",
@@ -299,6 +427,21 @@ const zh = {
   spec: {
     numberedName: (base: string, suffix: number) => `${base} ${suffix}`,
     title: "台卡规格",
+    toolbarButton: "尺寸与全局样式",
+    toolbarTooltip: (width: number, height: number) => `当前 ${width} × ${height} mm · 调整台卡尺寸、全局字体字号与规格预设`,
+    dialogTitle: "尺寸与全局样式",
+    cardScope: "微调仅影响当前台卡",
+    openGlobal: "调整全局样式 →",
+    currentSummary: (dimensions: string, fonts: string) => `当前规格：${dimensions} · ${fonts}`,
+    editSizeStyle: "调整尺寸与样式",
+    scopeNote: "尺寸与边距作用于全部台卡；字体、字号上限、字距、行距与对齐作用于未单独微调的台卡。",
+    overridesTitle: "发现已微调台卡",
+    overrideDimensions: { chineseFont: "主要名称字体", englishFont: "次要名称字体", alignment: "垂直对齐", typography: "字号上限、字距与行距" },
+    overrideImpact: (dimensions: string, count: number) => `本次更改的「${dimensions}」涉及 ${count} 张已微调台卡。默认保留这些台卡的单独设置。`,
+    resetTypography: "若选择覆盖，将清除对应台卡的手动字号、字距、行距与偏移，恢复自动排版。",
+    alsoUpdate: (name: string) => `同时更新预设「${name}」`,
+    clearAndApply: "覆盖微调并应用",
+    keepAndApply: "保留微调并应用",
     dimensions: (name: string, width: number, height: number) =>
       `${name} · ${width} × ${height} mm`,
     samplePrimary: "云川科技",
@@ -310,7 +453,7 @@ const zh = {
     preview: "展开预览",
     updatePreset: "更新预设",
     savePreset: "保存为预设",
-    apply: "应用",
+    apply: "应用到项目",
     discardTitle: "放弃未保存的修改？",
     switch: "切换",
     discardHint: (action: string) =>
@@ -354,7 +497,7 @@ const zh = {
     centerPercent: "中心位置（%）",
     updatePrompt: "同步更新预设？",
     backToEdit: "返回编辑",
-    applyOnly: "仅应用",
+    applyOnly: "仅应用到项目",
     updateAndApply: "更新预设并应用",
     updatePromptHint: (name: string) =>
       `预设「${name}」已修改，是否同步更新？`,
@@ -555,6 +698,134 @@ type CatalogShape<T> = T extends (...args: infer A) => string ? (...args: A) => 
 export type CopyCatalog = CatalogShape<typeof zh>;
 
 const en: CopyCatalog = {
+  guide: {
+    "title": "User Guide",
+    "sample": "Use Sample Project",
+    "sampleName": "Sample Conference",
+    "contents": "Contents",
+    "previous": "Previous Chapter",
+    "next": "Next Chapter",
+    "replay": "Replay Guide",
+    "zoom": "Enlarge image",
+    "skip": "Skip",
+    "later": "Finish for Now",
+    "demo": "Auto-Demo",
+    "stop": "Stop",
+    "large": "Large conference card",
+    "tryBreak": "Try line break",
+    "actual": "Actual Size (100%)",
+    "fit": "Fit to Page (incorrect scale)",
+    "shrink": "Scaled down by 6%. The dashed outline shows actual size.",
+    "auto": "Auto-fit",
+    "language": "Guide language",
+    "follow": "Follow Along",
+    "expand": "Expand",
+    "done": "Done",
+    "projectHint": "Search, switch, and manage local projects.",
+    "rosterActions": ["Import cards from Excel or CSV.", "Add a card at the end of the list.", "Edit cards together in a table."],
+    "names": [
+      "Prof. Zhiyuan Lin",
+      "Office of Global Engagement & Partnership",
+      "Siyu Chen\nKeynote Speaker",
+      "Northstar AI Research Lab",
+      "Mingxuan Zhang",
+      "The Chinese University of Hong Kong, Shenzhen"
+    ],
+    "entryHints": [
+      "Switch the interface language.",
+      "Find the author and open the user guide.",
+      "Set folded dimensions, margins, global fonts and presets.",
+      "Back up the project and its settings.",
+      "Prepare sheets for print at actual size."
+    ],
+    "rowHints": [
+      "This card follows the project style.",
+      "This card has individual adjustments.",
+      "Check the primary name before exporting."
+    ]
+  },
+  tour: {
+    "1a": {
+      "title": "Size & Style",
+      "body": "Click **Size & Style** to configure card size, margins, and batch fonts.",
+      "action": "Open for Me"
+    },
+    "1b": {
+      "title": "Size, Margins & Presets",
+      "body": "Set folded dimensions and independent margins here, or click **Save Preset** to reuse them later.",
+      "action": "Next"
+    },
+    "1c": {
+      "title": "Batch Fonts & Max Size",
+      "body": "Change default fonts and max sizes, then click **Apply to Project**; long names wrap and shrink automatically.",
+      "action": "Back to Studio"
+    },
+    "2a": {
+      "title": "Import & Edit List",
+      "body": "Click **Import** for Excel/CSV files, or click **Edit List** below to edit cards in a table.",
+      "action": "Open Edit List"
+    },
+    "2b": {
+      "title": "Table Editing & Line Breaks",
+      "body": "Press `Enter` inside any cell for manual line breaks—supports up to 5,000 cards with both sides aligned automatically.",
+      "action": "Back to Studio"
+    },
+    "2c": {
+      "title": "Continue with Sample Cards",
+      "body": "Load 6 sample cards to explore Grid, 3D, and PDF export now, or continue later once you add cards.",
+      "action": "Load Sample Cards"
+    },
+    "3a": {
+      "title": "Grid View",
+      "body": "Click **Grid** to review your entire batch of cards at once.",
+      "action": "Switch for Me"
+    },
+    "3b": {
+      "title": "Filter & Return to Edit",
+      "body": "Filter by **Issues** or **Adjusted** above; double-click any card or click **Edit** to return to single-card view.",
+      "action": "Switch to Edit"
+    },
+    "3c": {
+      "title": "Switch to Live 3D",
+      "body": "In Edit view, click **3D** to preview how the folded tent card looks on a table.",
+      "action": "Switch for Me"
+    },
+    "3d": {
+      "title": "Live 3D Preview",
+      "body": "Drag to rotate, scroll to zoom, and use **Fold Angle** and **Angle & Size** to inspect table footprint.",
+      "action": "Next"
+    },
+    "4a": {
+      "title": "Fine-Tune & Line Breaks",
+      "body": "Edit this card only here—press `Enter` for manual line breaks, or click **Auto-Fit** anytime to reset.",
+      "action": "Next"
+    },
+    "5a": {
+      "title": "Export Vector PDF",
+      "body": "Click **Export PDF** to configure sheet layout, crop marks, and fold lines.",
+      "action": "Open for Me"
+    },
+    "5b": {
+      "title": "Layout & Actual-Size Printing",
+      "body": "Configure multi-up layout, crop marks, and fold lines, hover to inspect with the magnifier, and always print at **Actual Size (100%)**.",
+      "action": "Back to Studio"
+    },
+    "6a": {
+      "title": "Projects & Local Backups",
+      "body": "Click the project name in the top bar to open your project list.",
+      "action": "Open for Me"
+    },
+    "6b": {
+      "title": "Multi-Project & `.namecard` Backups",
+      "body": "Search, switch, create, rename, or delete projects here; press `Ctrl + S` (`⌘ + S`) or click **Save Project** to export a portable `.namecard` backup.",
+      "action": "Next"
+    },
+    "final": {
+      "title": "User Guide Anytime",
+      "body": "Click the **About** icon in the top bar anytime to open the full **User Guide** (with Follow-Along mode) or replay this walkthrough.",
+      "action": "Get Started"
+    }
+  },
   about: {
     button: "About",
     title: "About TentCard Studio",
@@ -814,6 +1085,21 @@ const en: CopyCatalog = {
   spec: {
     numberedName: (base, suffix) => `${base} ${suffix}`,
     title: "Card Spec",
+    toolbarButton: "Size & Style",
+    toolbarTooltip: (width, height) => `Current ${width} × ${height} mm · Set card size, global fonts, sizing & presets`,
+    dialogTitle: "Size & Style",
+    cardScope: "Edits this card only",
+    openGlobal: "Size & Style →",
+    currentSummary: (dimensions, fonts) => `Current Spec: ${dimensions} · ${fonts}`,
+    editSizeStyle: "Edit Size & Style",
+    scopeNote: "Size & margins apply to all cards. Fonts, max sizes, spacing, line height & alignment apply to cards without manual overrides.",
+    overridesTitle: "Manually Adjusted Cards Found",
+    overrideDimensions: { chineseFont: "primary font", englishFont: "secondary font", alignment: "vertical alignment", typography: "max size, tracking and line height" },
+    overrideImpact: (dimensions, count) => `Changes to ${dimensions} affect ${count} manually adjusted ${count === 1 ? "card" : "cards"}. Manual settings are kept by default.`,
+    resetTypography: "Overriding resets manual size, tracking, line height, and offsets on those cards back to auto-fit.",
+    alsoUpdate: name => `Also update preset "${name}"`,
+    clearAndApply: "Override & Apply",
+    keepAndApply: "Keep Overrides & Apply",
     dimensions: (name, width, height) => `${name} · ${width} × ${height} mm`,
     samplePrimary: "Northstar Labs",
     sampleSecondary: "Product Design",
@@ -823,7 +1109,7 @@ const en: CopyCatalog = {
     preview: "Show Preview",
     updatePreset: "Update Preset",
     savePreset: "Save Preset",
-    apply: "Apply",
+    apply: "Apply to Project",
     discardTitle: "Discard unsaved changes?",
     switch: "Switch",
     discardHint: (_action) => "Your unsaved changes will be lost. Saved presets won't be affected.",
@@ -864,7 +1150,7 @@ const en: CopyCatalog = {
     centerPercent: "Center Position (%)",
     updatePrompt: "Update preset too?",
     backToEdit: "Back",
-    applyOnly: "Apply Only",
+    applyOnly: "Apply to Project Only",
     updateAndApply: "Update & Apply",
     updatePromptHint: (name) => `You've changed "${name}". Update the saved preset as well?`,
     defaultName: "Standard Tent Card",

@@ -1,6 +1,7 @@
 "use client";
 import { UserError } from "@/lib/user-error";
-import { COPY } from "@/config/copy";
+import { createSampleProject } from "@/lib/domain/sample-project";
+import { COPY, getLocale } from "@/config/copy";
 import { CardProject, CardSpec, defaultSpec, newProject, text } from "@/lib/domain/model";
 import { Button, Input, Modal, SelectField, submitNameOnEnter } from "@/components/common/Controls";
 import { MotionPresence } from "@/components/common/Motion";
@@ -31,16 +32,16 @@ export function ProjectDialogs({
   report: (error: unknown) => void;
   close: () => void;
 }) {
-  function saveName(draft: Extract<ProjectForm, { kind: "new" | "rename" }>) {
+  function saveName(draft: Extract<ProjectForm, { kind: "new" | "rename" }>, sample = false) {
     try {
       const name = draft.name.trim();
-      text(name, COPY.project.name, 200, false);
+      if (!sample) text(name, COPY.project.name, 200, false);
       if (draft.kind === "rename") {
         rename(draft.id, name);
       } else {
         const spec = draft.preset ? presets.find(s => s.Name === draft.preset) : defaultSpec();
         if (!spec) throw new UserError(COPY.project.missingPreset);
-        create(newProject(name, spec));
+        create(sample ? createSampleProject(getLocale(), spec) : newProject(name, spec));
       }
     } catch (e) {
       report(e);
@@ -84,6 +85,7 @@ export function ProjectDialogs({
           close={close}
           footer={
             <div className="project-dialog-footer">
+              {form.kind === "new" && <Button className="footer-start" onClick={() => saveName(form, true)}>{COPY.guide.sample}</Button>}
               <Button onClick={close}>{COPY.app.cancel}</Button>
               <Button
                 primary

@@ -213,7 +213,10 @@ export function Modal({
   title,
   className,
   headerActions,
+  headerLeading,
+  onEscapeKeyDown,
   onKeyDown,
+  closeLabel = COPY.app.closeDialog,
   width = 650,
   children,
   footer,
@@ -223,8 +226,11 @@ export function Modal({
   title: ReactNode;
   className?: string;
   headerActions?: ReactNode;
+  headerLeading?: ReactNode;
+  onEscapeKeyDown?: ComponentProps<typeof DialogContent>["onEscapeKeyDown"];
   onKeyDown?: ComponentProps<typeof DialogContent>["onKeyDown"];
   width?: number;
+  closeLabel?: string;
   children: ReactNode;
   footer: ReactNode;
   close: () => void;
@@ -268,11 +274,15 @@ export function Modal({
           }
         }}
         onEscapeKeyDown={(e) => {
-          if (blocked) e.preventDefault();
+          onEscapeKeyDown?.(e);
+          if (blocked || document.activeElement?.closest(".guide-floating,.guide-lightbox")) e.preventDefault();
         }}
+        onFocusOutside={event => { if (event.target instanceof Element && event.target.closest(".studio-tour-layer,.guide-floating,.guide-lightbox")) event.preventDefault(); }}
+        onPointerDownOutside={event => { if (event.target instanceof Element && event.target.closest(".studio-tour-layer,.guide-floating,.guide-lightbox")) event.preventDefault(); }}
         onInteractOutside={(e) => e.preventDefault()}
       >
         <DialogHeader className="studio-modal-header">
+          {headerLeading}
           <DialogTitle>{title}</DialogTitle>
           {headerActions && (
             <div className="studio-modal-header-actions">
@@ -286,7 +296,7 @@ export function Modal({
             size="icon-sm"
             disabled={blocked}
             onClick={close}
-            aria-label={COPY.app.closeDialog}
+            aria-label={closeLabel}
           >
             <X className="size-4" />
           </BaseButton>

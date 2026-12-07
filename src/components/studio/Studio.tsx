@@ -19,25 +19,31 @@ import { StudioStage } from "./StudioStage";
 import { StudioSidebar } from "./StudioSidebar";
 import { CardInspector } from "./CardInspector";
 import { ProjectDialogs, type DeleteTarget, type ProjectForm } from "@/components/dialogs/ProjectDialogs";
+import { StudioTour } from "./StudioTour";
+import { observeTour, leaveTour, startTour, TOUR_STORAGE_KEY, type TourStep } from "@/lib/state/studio-tour";
+import { createSampleProject } from "@/lib/domain/sample-project";
+import type { Guides } from "@/lib/guide/parse-guide";
+import { GuideDialog } from "@/components/dialogs/GuideDialog";
 import { AboutDialog } from "@/components/dialogs/AboutDialog";
 import { SpecDialog } from "@/components/dialogs/SpecDialog";
 import { EmptyProjects } from "@/components/common/EmptyState";
 import { MotionCollapse, MotionPresence, useContentMotion, useReducedMotion } from "@/components/common/Motion";
+import { applySpecOverrides } from "@/lib/domain/spec-apply";
 import { saveSpecPreset } from "@/lib/domain/spec-presets";
 
 type Dialog = "about" | "spec" | "import" | "roster" | "print" | ProjectForm | null;
 const noLayouts: CardLayout[] = [];
 type LayoutBatch = { projectId: string; cards: CardRecord[]; initial: CardLayout[]; read: (card: CardRecord) => CardLayout };
-export default function Studio() {
+export default function Studio({ guides }: {guides: Guides}) {
   return (
     <LocaleProvider>
       <FontLibraryProvider>
-        <StudioWorkspace />
+        <StudioWorkspace guides={guides} />
       </FontLibraryProvider>
     </LocaleProvider>
   );
 }
-function StudioWorkspace() {
+function StudioWorkspace({ guides }: {guides: Guides}) {
   const locale = useLocale();
   const fontLibrary = useFontLibrary();
   const store = useStudioStore(),
@@ -46,11 +52,13 @@ function StudioWorkspace() {
     [projectMenu, setProjectMenu] = useState(false),
     [projectSearch, setProjectSearch] = useState(""),
     [deleteTarget, setDeleteTarget] = useState<DeleteTarget | null>(null);
+  const [tour, setTour] = useState<TourStep | null>(null);
   const [session, setSession] = useState(0);
   const [welcomePhase, setWelcomePhase] = useState<"auto" | "preview" | "entering">("auto");
   const reducedMotion = useReducedMotion();
   const entering = welcomePhase === "entering";
-  const dialogOpen = !!modal || !!deleteTarget;
+  const [guideMode, setGuideMode] = useState<"modal" | "floating" | null>(null);
+  const dialogOpen = !!modal || !!deleteTarget || guideMode === "modal";
   const dialog = typeof modal === "string" ? modal : modal?.kind;
   const [toast, setToast] = useState<ToastMessage | PreviewHint | null>(null),
     [error, setError] = useState(""),
@@ -242,14 +250,64 @@ function StudioWorkspace() {
       report(e);
     }
   };
+  const count = cards?.length ?? 0;
+  const beginTour = useCallback((replay: boolean) => {
+    const first = startTour(localStorage.getItem(TOUR_STORAGE_KEY), count, replay);
+    if (first) {
+      if (workspace.Grid) changeWorkspace({ Grid: false });
+      setTour(first);
+    }
+  }, [count,workspace.Grid,changeWorkspace]);
+  const tourReady = !!project && store.ready && !!measure && !entering && !busy && !layoutBusy && !dialogOpen;
+  useEffect(() => {
+    if (tourReady && !tour) beginTour(false);
+  }, [tourReady, tour, beginTour]);
+  useEffect(() => {
+    if (!tour) return;
+    if (tour === "3b" && !workspace.Grid && workspace.EditPreview === 2) changeWorkspace({EditPreview:0});
+    setTour(observeTour(tour, dialog, workspace.Grid, workspace.EditPreview, count, projectMenu));
+  }, [tour, dialog, workspace.Grid, workspace.EditPreview, count, changeWorkspace,projectMenu]);
+  const finishTour = (later = false) => {
+    if (!tour) return;
+    const exit = leaveTour(tour,later);
+    if (exit.memory) localStorage.setItem(TOUR_STORAGE_KEY,exit.memory);
+    close();
+    setDeleteTarget(null); setProjectMenu(false);
+    setTour(exit.next);
+  };
+  const advanceTour = () => {
+    switch (tour) {
+      case "1a": show("spec"); break;
+      case "1b": setTour("1c"); break;
+      case "1c": case "2b": case "5b":
+        document.querySelector<HTMLButtonElement>('.studio-modal[data-state="open"] .studio-modal-header > button')?.click();
+        break;
+      case "2a": show("roster"); break;
+      case "2c": {
+        const sample = createSampleProject(locale).Cards;
+        changeProject(p => ({ ...p, Cards: sample }));
+        changeWorkspace({ Grid: false, SelectedCardId: sample[0].Id });
+        break;
+      }
+      case "3a": changeWorkspace({Grid: true}); break;
+      case "3b": changeWorkspace({Grid:false}); break;
+      case "3c": changeWorkspace({EditPreview:2}); break;
+      case "3d": setTour("4a"); break;
+      case "4a": setTour("5a"); break;
+      case "5a": show("print"); break;
+      case "6a": setProjectMenu(true); break;
+      case "6b": setProjectMenu(false); break;
+      case "final": finishTour(); break;
+    }
+  };
   const handleKey = useEffectEvent((e: KeyboardEvent) => {
-    if (!project || entering || e.defaultPrevented || e.isComposing) return;
+    if (!project || entering || e.defaultPrevented || e.isComposing || (e.target instanceof Element && e.target.closest(".guide-floating,.guide-lightbox"))) return;
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
       e.preventDefault();
-      if (!dialogOpen && !busy) openDownload();
+      if (!tour && !dialogOpen && !busy) openDownload();
       return;
     }
-    if (dialogOpen || busy) return;
+    if (tour || dialogOpen || busy) return;
     if (e.key === "Escape") setProjectMenu(false);
     const step = pageArrow(e);
     if (!step || !selected) return;
@@ -430,6 +488,7 @@ function StudioWorkspace() {
               show={show}
             />
             <StudioStage
+              openSpec={() => show("spec")}
               readLayout={readLayout}
               project={project}
               workspace={workspace}
@@ -455,6 +514,7 @@ function StudioWorkspace() {
             <MotionCollapse horizontal open={!workspace.Grid && !!selected} className="properties-motion">
             {selected && currentLayout && (
               <CardInspector
+                openSpec={() => show("spec")}
                 selected={selected}
                 spec={project.Spec}
                 workspace={workspace}
@@ -486,8 +546,13 @@ function StudioWorkspace() {
       )}
       <Toast message={visibleToast} progress={dialog === "print" ? "" : operation === "reading" ? COPY.project.reading : layoutBusy && showLayoutProgress ? COPY.studio.updating : ""} dismiss={dismissToast} />
       <MotionPresence>
-        {dialog === "about" && <AboutDialog key={session} close={close} />}
+        {dialog === "about" && <AboutDialog key={session} close={close} openGuide={() => { close(); setGuideMode("modal"); }} />}
       </MotionPresence>
+      {guideMode && measure && <GuideDialog guides={guides} outerLocale={locale} measure={measure} mode={project ? guideMode : "modal"}
+        changeMode={setGuideMode} close={() => setGuideMode(null)} replayTour={project ? () => {
+          close(); setDeleteTarget(null); setProjectMenu(false); setGuideMode(null); beginTour(true);
+        } : undefined} />}
+      {tour && project && <StudioTour step={tour} next={advanceTour} finish={finishTour}/>}
       <ProjectDialogs key={session}
         form={typeof modal === "object" ? modal : null}
         changeForm={setDialog}
@@ -521,6 +586,7 @@ function StudioWorkspace() {
         <SpecDialog key={session}
           externalError={error}
           initial={project.Spec}
+          cards={project.Cards}
           presets={store.presets}
           close={close}
           sample={selected}
@@ -532,8 +598,8 @@ function StudioWorkspace() {
           deletePreset={(name) => {
             store.setPresets(all => all.filter(spec => spec.Name !== name));
           }}
-          apply={(Spec) => {
-            changeProject((p) => ({ ...p, Spec }));
+          apply={(Spec, clear = []) => {
+            changeProject(p => ({ ...p, Spec, Cards: applySpecOverrides(p.Cards, clear) }));
             close();
           }}
         />

@@ -3,12 +3,15 @@ import { ExternalLink } from "lucide-react";
 import { COMPETITION_ATTRIBUTION, COPY } from "@/config/copy";
 import { Button, Modal } from "@/components/common/Controls";
 
-export function AboutDialog({ close }: { close: () => void }) {
+export function AboutDialog({ close, openGuide }: { close: () => void; openGuide: () => void }) {
   const { about } = COPY;
   const { zhTitle, zhOrganizer, enTitle, enLines } = COMPETITION_ATTRIBUTION;
   return (
     <Modal title={about.title} width={460} close={close}
-      footer={<Button onClick={close}>{COPY.app.close}</Button>}>
+      footer={<div className="project-dialog-footer">
+        <Button className="footer-start" onClick={openGuide}>{COPY.guide.title}</Button>
+        <Button onClick={close}>{COPY.app.close}</Button>
+      </div>}>
       <div className="about-content">
         <div className="about-brand">
           <img src="/brand/namecard-logo.svg" alt="" width={42} height={30} />

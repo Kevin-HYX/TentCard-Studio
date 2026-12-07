@@ -9,7 +9,7 @@
 
 # TentCard Studio · 台卡工坊
 
-**English** | [简体中文](README.zh-CN.md) | [AI Collaboration Log / AI 协作日志](docs/AI_COLLABORATION_LOG.md)
+**English** | [简体中文](README.zh-CN.md) | [User Guide](docs/USER_GUIDE.md) | [AI Collaboration Log](docs/AI_COLLABORATION_LOG.md)
 
 **Live App:** [https://tentcard.kevinspace.org.cn](https://tentcard.kevinspace.org.cn) *(no install · no login · all computation runs locally in your browser, zero cloud uploads)*
 
@@ -54,10 +54,13 @@ With AI's leap in UI/UX design capabilities and the engineering and aesthetic se
 
 ## How to Use
 
-1. **Open the link** — Visit [tentcard.kevinspace.org.cn](https://tentcard.kevinspace.org.cn) in a desktop browser *(Chrome or Edge recommended for direct access to your computer's own fonts when exporting PDFs)*. No account or installation required.
-2. **Drop in your list** — Click **Import List** and drop in your Excel (`.xlsx`) or `.csv` guest list (or add and edit names right inside the studio). Every double-sided card arranges itself automatically — including the flipped back side.
-3. **Fine-tune any card live** — Double-click any card in the grid to stay in complete control of that single card: adjust margins, position, font, and size, and watch every change update in real time.
-4. **Spin in 3D & export in one click** — Switch to **3D** to rotate the standing tent card freely and check its look at a glance. When ready, click **Export PDF** for print-ready sheets complete with cut marks, fold lines, and multi-up layouts.
+1. **Open the link** — Visit [tentcard.kevinspace.org.cn](https://tentcard.kevinspace.org.cn) in a desktop browser *(Chrome or Edge recommended for direct access to your computer's own fonts when exporting PDFs)*. No account or installation required—click **Use Sample Project** in the **New Project** dialog to try it immediately.
+2. **Set size & global style** — Click **Size & Style** in the top bar to configure folded card dimensions, independent margins, and batch default fonts/max sizes, and save reusable presets for future events.
+3. **Drop in your list** — Click **Import** and drop in your Excel (`.xlsx`) or `.csv` guest list (or edit directly in **Edit List**, pressing `Enter` for manual line breaks). Every double-sided card arranges itself automatically so both sides stay aligned.
+4. **Fine-tune any card live** — Double-click any card in the grid to customize that single card: press `Enter` for line breaks, tweak font, size, or offsets in real time, and reset to **Auto-Fit** anytime.
+5. **Spin in 3D & export in one click** — Switch to **3D** to rotate the standing card and adjust the fold angle. When ready, click **Export PDF** for print-ready sheets with cut marks, fold lines, and multi-up layouts *(always print at Actual Size 100%)*.
+
+> For full step-by-step instructions, interactive tips, and FAQ, see the [User Guide](docs/USER_GUIDE.md) (also built right into the app under **About → User Guide**).
 
 > **Your data never leaves your computer.** Guest lists, projects, fonts, and PDF generation stay 100% local in your browser. You can also save and reopen `.namecard` project files anytime for backup or sharing with classmates and teachers.
 

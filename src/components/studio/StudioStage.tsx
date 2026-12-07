@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useMemo } from "react";
 import { useContentMotion } from "@/components/common/Motion";
 import { useVisibleCardIds } from "./use-visible-card-ids";
+import { fontLabel } from "@/lib/font/font-options";
 import { COPY } from "@/config/copy";
 import { CardProject, CardRecord, Workspace, manual } from "@/lib/domain/model";
 import { CardLayout } from "@/lib/layout/layout";
@@ -13,9 +14,22 @@ import type { CardView } from "@/lib/scene/card-scene";
 
 import { StudioViewControls, type CardListItem } from "./StudioSidebar";
 
+function EmptySpecBar({ spec, openSpec }: { spec: CardProject["Spec"]; openSpec: () => void }) {
+  const fonts = [...new Set([fontLabel(spec.ChineseFont), fontLabel(spec.EnglishFont)])].join(" / ");
+  const summary = COPY.spec.currentSummary(COPY.spec.dimensions(spec.Name, spec.WidthMm, spec.HeightMm), fonts);
+  return <div className="empty-spec-bar">
+    <div className="empty-spec-summary" title={summary}>
+      <span>{COPY.spec.currentSpec}</span>
+      <strong>{spec.Name}</strong>
+      <span className="empty-spec-meta">{" · "}{COPY.print.paperDimensions(spec.WidthMm, spec.HeightMm)}{" · "}{fonts}</span>
+    </div>
+    <Button icon="settings" onClick={openSpec} aria-haspopup="dialog">{COPY.spec.editSizeStyle}</Button>
+  </div>;
+}
+
 export function StudioStage({
   project, workspace, selected, filtered, readLayout, changeWorkspace, pick, add, mainMotionRef, gridRef,
-  gridPage, setGridPage, showLayoutProgress, currentIndex, currentLayout, layouts, reflow, importCards,
+  gridPage, setGridPage, showLayoutProgress, currentIndex, currentLayout, layouts, reflow, importCards, openSpec,
 }: {
   project: CardProject;
   workspace: Workspace;
@@ -35,6 +49,7 @@ export function StudioStage({
   layouts: CardLayout[];
   reflow: () => void;
   importCards: () => void;
+  openSpec: () => void;
 }) {
   const face = workspace.Grid ? workspace.GridPreview : workspace.EditPreview;
 
@@ -47,7 +62,10 @@ export function StudioStage({
     <main className="main" data-single-preview={!workspace.Grid && !!selected && !!currentLayout} ref={mainMotionRef}>
       {!!project.Cards.length && <StudioViewControls project={project} workspace={workspace} face={face} layouts={layouts} changeWorkspace={changeWorkspace} reflow={reflow} />}
       {!project.Cards.length ? (
-        <EmptyCards addCard={add} importCards={importCards} />
+        <>
+          <EmptySpecBar spec={project.Spec} openSpec={openSpec} />
+          <EmptyCards addCard={add} importCards={importCards} />
+        </>
       ) : workspace.Grid ? (
         <div className="grid-scroll" ref={gridRef}>
           <div className="card-grid">

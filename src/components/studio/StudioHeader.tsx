@@ -44,7 +44,7 @@ export function StudioHeader({
             <PopoverTrigger asChild>
               <Button
                 variant="ghost"
-                className="project-trigger"
+                className="project-trigger" data-tour="projects"
                 aria-label={COPY.project.selectProject}
                 aria-expanded={projectMenu}
               >
@@ -72,7 +72,7 @@ export function StudioHeader({
                   : (index + (event.key === "ArrowDown" ? 1 : -1) + choices.length) % choices.length;
                 choices[next].focus();
               }}
-              onInteractOutside={event => { if (dialogOpen) event.preventDefault(); }}>
+              onInteractOutside={event => { if (dialogOpen || (event.target instanceof Element && event.target.closest(".studio-tour-layer,.guide-floating"))) event.preventDefault(); }}>
               <div className="project-search">
                 <Input
                   aria-label={COPY.project.searchProjects}
@@ -138,11 +138,12 @@ export function StudioHeader({
           aria-label={COPY.about.button} title={COPY.about.button} onClick={() => show("about")} />
       </div>
       <div className="actions">
-        <Button icon="settings" onClick={() => show("spec")}>{COPY.spec.title}</Button>
-        <Button icon="download" onClick={openDownload}>{COPY.project.downloadConfig}</Button>
+        <Button data-tour="spec" icon="settings" title={COPY.spec.toolbarTooltip(active.Project.Spec.WidthMm, active.Project.Spec.HeightMm)}
+          onClick={() => show("spec")}>{COPY.spec.toolbarButton}</Button>
+        <Button data-tour="backup" icon="download" onClick={openDownload}>{COPY.project.downloadConfig}</Button>
         <Button
           primary
-          icon="print"
+          data-tour="print" icon="print"
           disabled={layoutBusy}
           onClick={() => show("print")}
         >{COPY.project.exportPdf}</Button>

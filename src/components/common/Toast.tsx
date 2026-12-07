@@ -1,15 +1,17 @@
 "use client";
 import { createPortal } from "react-dom";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { MotionContent, MotionPresence } from "./Motion";
 
 export type ToastMessage = { message: string; error: boolean };
+const subscribe = () => () => {};
 
 export function Toast({ message, progress, dismiss }: {
   message: ToastMessage | null;
   progress: string;
   dismiss: () => void;
 }) {
+  const hydrated = useSyncExternalStore(subscribe, () => true, () => false);
   const [hovered, setHovered] = useState(false);
   const remaining = useRef(0);
   const paused = hovered || !!progress;
@@ -32,7 +34,7 @@ export function Toast({ message, progress, dismiss }: {
     if (!content) setHovered(false);
   }, [content]);
   const error = !progress && message?.error;
-  if (typeof document === "undefined") return null;
+  if (!hydrated) return null;
   return createPortal(<div aria-live="polite"><MotionPresence fade>{content && <div className="studio-toast" data-error={error || undefined}
     role={error ? "alert" : "status"}
     onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>

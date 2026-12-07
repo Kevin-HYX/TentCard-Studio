@@ -8,7 +8,7 @@ import { canvasSetup, drawCard } from "@/lib/layout/render";
 import { useContentMotion, useReducedMotion } from "@/components/common/Motion";
 import { createSheetScene } from "@/lib/scene/sheet-scene";
 // 辅助标注独立于台卡画布，避免进入缩略图、纸张预览和导出内容。
-export function MarginGuides({ spec, unfolded = false }: { spec: CardSpec; unfolded?: boolean }) {
+export function MarginGuides({ spec, unfolded = false, labels = COPY.preview }: { spec: CardSpec; unfolded?: boolean; labels?: typeof COPY.preview }) {
   useLocale();
   const edges = [
     { edge: "top", margin: spec.TopMarginMm, size: { height: `${spec.TopMarginMm / spec.HeightMm * 100}%` } },
@@ -17,7 +17,7 @@ export function MarginGuides({ spec, unfolded = false }: { spec: CardSpec; unfol
     { edge: "right", margin: spec.HorizontalMarginMm, size: { width: `${spec.HorizontalMarginMm / spec.WidthMm * 100}%` } },
   ];
   return (
-    <div className="margin-guides" role="img" aria-label={COPY.preview.margins(spec.TopMarginMm, spec.BottomMarginMm, spec.HorizontalMarginMm)}>
+    <div className="margin-guides" role="img" aria-label={labels.margins(spec.TopMarginMm, spec.BottomMarginMm, spec.HorizontalMarginMm)}>
       {Array.from({ length: unfolded ? 2 : 1 }, (_, index) => (
         <div
           key={index}
@@ -36,7 +36,7 @@ export function MarginGuides({ spec, unfolded = false }: { spec: CardSpec; unfol
           />
           {edges.map(({ edge, margin, size }) => (
             <div key={edge} className={`margin-guide-band margin-guide-${edge}`} data-zero={margin === 0 || undefined} style={size}>
-              <span>{COPY.preview.millimeters(margin)}</span>
+              <span>{labels.millimeters(margin)}</span>
             </div>
           ))}
         </div>
@@ -48,6 +48,7 @@ export const Preview = memo(function Preview({
   spec,
   layout,
   unfolded = false,
+  foldLine = true,
   pixels = 900,
   label = COPY.preview.liveCard,
   className = "",
@@ -56,6 +57,7 @@ export const Preview = memo(function Preview({
   spec: CardSpec;
   layout: CardLayout;
   unfolded?: boolean;
+  foldLine?: boolean;
   pixels?: number;
   label?: string;
   className?: string;
@@ -75,8 +77,9 @@ export const Preview = memo(function Preview({
         spec,
         layout,
         unfolded,
+        foldLine,
       );
-  }, [spec, layout, unfolded, pixels]);
+  }, [spec, layout, unfolded, foldLine, pixels]);
   useContentMotion(ref, motionKey);
   return (
     <canvas

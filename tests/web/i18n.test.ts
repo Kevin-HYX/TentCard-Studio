@@ -1,15 +1,19 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createElement } from "react";
+import { Children, createElement, createRef, Fragment, isValidElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { COPY, DEFAULT_LOCALE, LOCALE_STORAGE_KEY, MESSAGES, getCopy, getLocale, isLocale, setLocale, subscribeLocale, type Locale } from "../../src/config/copy";
-import { defaultSpec, getAlignmentLabels, newProject, validateSpec } from "../../src/lib/domain/model";
+import { defaultSpec, getAlignmentLabels, newCard, newWorkspace, newProject, validateSpec } from "../../src/lib/domain/model";
 import { fontLabel } from "../../src/lib/font/font-options";
 import { importBlocker } from "../../src/lib/io/import";
 import { toggleLocale } from "../../src/lib/state/locale";
 import { EmptyProjects } from "../../src/components/common/EmptyState";
 import { AboutDialog } from "../../src/components/dialogs/AboutDialog";
 import { Modal } from "../../src/components/common/Controls";
+import { FontLibraryProvider } from "../../src/components/font/FontLibrary";
+import { SpecDialog } from "../../src/components/dialogs/SpecDialog";
+import { StudioStage } from "../../src/components/studio/StudioStage";
+import { CardInspector } from "../../src/components/studio/CardInspector";
 import { StudioHeader } from "../../src/components/studio/StudioHeader";
 
 test("两套文案键、类型与函数参数数量一致，英文仅在明确指定处含中文", () => {
@@ -103,6 +107,9 @@ test("欢迎页和工作台按指定顺序显示关于与语言入口，切换�
       projectSearch: "", setProjectSearch: noop, activate: noop, requestDelete: noop, showName: noop,
       openFile: noop, saving: false, saveError: "", show: noop, openDownload: noop, layoutBusy: false,
     }));
+    const actions = header.slice(header.indexOf('class="actions"')).replaceAll("&amp;", "&");
+    assert.ok(actions.includes(locale === "zh" ? "尺寸与全局样式</button>" : "Size & Style</button>"));
+    assert.ok(actions.includes('title="' + c.spec.toolbarTooltip(entry.Project.Spec.WidthMm, entry.Project.Spec.HeightMm) + '"'));
     const toggle = header.indexOf('aria-label="' + c.locale.switchAria + '"');
     const saved = header.indexOf('class="save-status"');
     const about = header.indexOf('aria-label="' + c.about.button + '"');
@@ -115,16 +122,86 @@ test("欢迎页和工作台按指定顺序显示关于与语言入口，切换�
   }
 });
 
+test("中英文规格入口区分空项目与当前台卡，弹窗标明项目作用范围", t => {
+  t.after(() => setLocale(DEFAULT_LOCALE));
+  const noop = () => {};
+  const layout = { fits: true, mainSize: 30, englishSize: 16, lines: [], issues: [] };
+  for (const locale of ["zh", "en"] as const) {
+    setLocale(locale);
+    const spec = { ...defaultSpec(), EnglishFont: "Georgia" };
+    const project = newProject("P", spec), card = newCard("A");
+    const workspace = { ...newWorkspace("P"), Grid: true };
+    const stage = () => renderToStaticMarkup(createElement(StudioStage, {
+      project, workspace, selected: project.Cards[0], filtered: [], readLayout: () => layout,
+      currentIndex: 0, currentLayout: layout, layouts: [], mainMotionRef: createRef(), gridRef: createRef(),
+      gridPage: 0, showLayoutProgress: false, setGridPage: noop, changeWorkspace: noop,
+      add: noop, pick: noop, importCards: noop, reflow: noop, openSpec: noop,
+    })).replaceAll("&amp;", "&");
+    const empty = stage();
+    const bar = empty.indexOf('class="empty-spec-bar"');
+    assert.ok(bar >= 0 && bar < empty.indexOf('class="cards-empty'));
+    assert.ok(empty.includes(COPY.spec.editSizeStyle));
+    const mainFont = locale === "zh" ? "微软雅黑" : "Microsoft YaHei";
+    assert.ok(empty.includes(COPY.spec.currentSummary(COPY.spec.dimensions(spec.Name, 150, 100), mainFont + " / Georgia")));
+    assert.ok(empty.includes("<span>" + COPY.spec.currentSpec + "</span><strong>" + spec.Name + "</strong>"));
+    assert.ok(empty.includes('<span class="empty-spec-meta"> · 150 × 100 mm · ' + mainFont + " / Georgia</span>"));
+    project.Spec.EnglishFont = project.Spec.ChineseFont;
+    assert.ok(!stage().includes(mainFont + " / " + mainFont));
+    project.Cards.push(card);
+    const filled = stage();
+    assert.ok(filled.includes("view-toolbar") && !filled.includes("empty-spec-bar"));
+    const openSpec = t.mock.fn();
+    for (const selected of [card, { ...card, VerticalAlignmentOverride: 0 as const }]) {
+      const inspector = CardInspector({
+        selected, spec, workspace, currentLayout: layout, propertiesMotionRef: createRef(),
+        changeCard: noop, changeWorkspace: noop, removeCard: noop, openSpec,
+      });
+      const html = renderToStaticMarkup(createElement(FontLibraryProvider, { children: inspector })).replaceAll("&amp;", "&");
+      if (selected.VerticalAlignmentOverride === null) {
+        assert.doesNotMatch(html, /inspector-scope-bar|restore-layout/);
+        continue;
+      }
+      assert.match(html, /class="motion-collapse[^"]*" data-open="true"><div class="motion-collapse-clip"><div class="inspector-scope-bar">/);
+      assert.ok(html.includes(COPY.spec.cardScope) && html.includes(COPY.spec.openGlobal) && html.includes("restore-layout"));
+      function activateScopeLink(children: ReactNode) {
+        Children.forEach(children, child => {
+          if (!isValidElement<{ children?: ReactNode; onClick: () => void }>(child)) return;
+          if (child.type === "button" && child.props.children === COPY.spec.openGlobal) child.props.onClick();
+          else activateScopeLink(child.props.children);
+        });
+      }
+      activateScopeLink(inspector);
+      assert.equal(openSpec.mock.callCount(), 1);
+    }
+    // Render the editor's actual Modal slots without mounting its browser portal.
+    function EditorSlots() {
+      const { title, children, footer } = SpecDialog({ initial: spec, cards: project.Cards, presets: [], measure: null,
+        persistenceError: "", externalError: "", savePreset: noop, deletePreset: noop, apply: noop, close: noop }).props;
+      return createElement(Fragment, null, title, children, footer);
+    }
+    const editor = renderToStaticMarkup(createElement(FontLibraryProvider, { children: createElement(EditorSlots) })).replaceAll("&amp;", "&");
+    const note = editor.indexOf(COPY.spec.scopeNote);
+    assert.ok(editor.includes(COPY.spec.dialogTitle) && editor.includes(COPY.spec.apply + "</button>"));
+    assert.ok(note >= 0 && note < editor.indexOf('class="spec-preset-section"'));
+  }
+});
+
 test("关于弹窗在两种语言下完整呈现作者、GitHub 和校方指定的双语署名", t => {
   t.after(() => setLocale(DEFAULT_LOCALE));
   const close = () => {};
   for (const locale of ["zh", "en"] as const) {
     setLocale(locale);
-    const dialog = AboutDialog({ close });
+    const openGuide = () => {};
+    const dialog = AboutDialog({ close, openGuide });
     assert.equal(dialog.type, Modal);
     assert.equal(dialog.props.title, COPY.about.title);
     assert.equal(dialog.props.close, close);
-    assert.equal(dialog.props.footer.props.onClick, close);
+    const [guideButton, closeButton] = dialog.props.footer.props.children;
+    assert.equal(closeButton.props.onClick, close);
+    assert.equal(guideButton.props.onClick, openGuide);
+    assert.equal(guideButton.props.children, COPY.guide.title);
+    assert.equal(COPY.guide.follow, locale==="zh" ? "边看边用" : "Follow Along");
+    assert.equal(COPY.guide.expand, locale==="zh" ? "返回大窗" : "Expand");
     assert.ok(renderToStaticMarkup(dialog.props.footer).includes(COPY.app.close));
     // Render the actual content passed to the client-side Modal portal.
     const body = renderToStaticMarkup(dialog.props.children);

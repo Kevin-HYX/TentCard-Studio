@@ -7,7 +7,7 @@ import { Button, FontField, Icon, NumberField, SelectField, Textarea } from "@/c
 import { MotionCollapse } from "@/components/common/Motion";
 
 export function CardInspector({
-  selected, spec, workspace, currentLayout, propertiesMotionRef, changeCard, changeWorkspace, removeCard
+  selected, spec, workspace, currentLayout, propertiesMotionRef, changeCard, changeWorkspace, removeCard, openSpec
 }: {
   selected: CardRecord;
   spec: CardSpec;
@@ -17,8 +17,10 @@ export function CardInspector({
   changeCard: (patch: Partial<CardRecord>) => void;
   changeWorkspace: (patch: Partial<Workspace>) => void;
   removeCard: () => void;
+  openSpec: () => void;
 }) {
   const alignmentLabels = getAlignmentLabels();
+  const isManual = manual(selected);
   const changeManual = (patch: Partial<TextOverrides>) =>
     changeCard({ Overrides: { ...editableOverrides(selected, spec, currentLayout), ...patch } });
   const reset = () =>
@@ -37,7 +39,7 @@ export function CardInspector({
       <div className="properties-content" ref={propertiesMotionRef}>
         <div className="properties-title">
           <h2>{COPY.studio.currentCard}</h2>
-          {manual(selected) && (
+          {isManual && (
             <Button
               className="restore-layout"
               icon="reload"
@@ -45,6 +47,14 @@ export function CardInspector({
             >{COPY.studio.restoreAuto}</Button>
           )}
         </div>
+        <MotionCollapse open={isManual}>
+          {isManual && (
+            <div className="inspector-scope-bar">
+              <span>{COPY.spec.cardScope}</span>
+              <button type="button" onClick={openSpec} aria-haspopup="dialog">{COPY.spec.openGlobal}</button>
+            </div>
+          )}
+        </MotionCollapse>
         <section className="property-section">
           <h3>{COPY.studio.content}</h3>
           <label className="property-row">

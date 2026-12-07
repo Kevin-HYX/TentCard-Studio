@@ -106,7 +106,7 @@ test('5000 张冷缓存网格的首帧展示分页与更新状态，不同步计
   const html = renderToStaticMarkup(createElement(StudioStage, {
     project, filtered, workspace: { ...newWorkspace('项目'), Grid: true }, selected: project.Cards[0],
     layouts: [], showLayoutProgress: false, currentIndex: 0, readLayout: unused, gridPage: 0, gridRef: createRef(), mainMotionRef: createRef(),
-    changeWorkspace: unused, pick: unused, add: unused, reflow: unused, importCards: unused, setGridPage: unused,
+    changeWorkspace: unused, pick: unused, add: unused, reflow: unused, openSpec: unused, importCards: unused, setGridPage: unused,
   }));
   assert.equal(html.match(/data-card-id=/g)?.length, 120);
   assert.ok(html.includes(COPY.studio.filterUpdating(COPY.studio.needsReview)));

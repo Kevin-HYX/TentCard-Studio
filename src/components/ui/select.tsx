@@ -49,6 +49,8 @@ function SelectTrigger({
   );
 }
 
+export const SelectPortalContainer = React.createContext<HTMLElement | null>(null);
+
 function SelectContent({
   className,
   children,
@@ -58,7 +60,7 @@ function SelectContent({
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Content>) {
   return (
-    <SelectPrimitive.Portal>
+    <SelectPrimitive.Portal container={React.useContext(SelectPortalContainer)}>
       <SelectPrimitive.Content
         data-slot="select-content"
         className={cn(
